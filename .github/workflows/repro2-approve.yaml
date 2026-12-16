@@ -1,0 +1,15 @@
+name: repro2-approve
+on:
+  pull_request:
+    types: [opened]
+    branches: [repro2-base]
+permissions:
+  pull-requests: write
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr review "$PR" --approve -R "$GITHUB_REPOSITORY" --body "approve for repro"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
